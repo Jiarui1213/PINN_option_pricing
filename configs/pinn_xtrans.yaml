@@ -1,0 +1,52 @@
+seed: 42
+device: auto
+
+mode: synthetic
+
+train:
+  epochs: 3000
+  lr: 3e-4
+  print_every: 50
+  grad_clip: 1.0
+
+model:
+  in_dim: 3
+  backbone: transformer   # mlp | transformer
+  d_model: 64
+  depth: 3
+  heads: 4
+  ff_mult: 4
+  dropout: 0.0
+
+# synthetic (BS) 参数
+bs:
+  K: 40.0
+  r: 0.05
+  sigma: 0.2
+  T: 1.0
+  S_min: 0.0
+  S_max: 160.0
+
+sampling:
+
+  n_collocation: 1024
+  n_terminal: 256
+  n_boundary: 256
+  batch_size: 256
+
+  csv_path: "./src/data/btc_options.csv"
+
+loss:
+  #  market 必须 >0；synthetic 可以设 0 或很小
+  w_data: 0.0
+  w_terminal: 1.0
+  w_boundary: 4.0
+
+  # 建议：market 模式先把 w_pde 降低（否则容易拉回BS）
+  w_pde: 5.0
+  pde_warmup_steps: 3000
+
+output:
+  ckpt_path: outputs/synthetic/transformer/ckpt_last.pt
+  fig_path_synth: outputs/synthetic/transformer/surface_compare.png
+  loss_fig_path: outputs/synthetic/transformer/training_total_loss.png

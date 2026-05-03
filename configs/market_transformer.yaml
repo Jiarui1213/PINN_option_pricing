@@ -1,0 +1,55 @@
+seed: 42
+device: auto
+
+mode: market
+
+train:
+  epochs: 10000
+  lr: 3e-4
+  weight_decay: 1e-5
+  print_every: 50
+  eval_every: 200
+  grad_clip: 1.0
+  scheduler: cosine
+
+model:
+  in_dim: 3
+  backbone: transformer
+  d_model: 96
+  depth: 4
+  heads: 4
+  ff_mult: 4
+  dropout: 0.1
+
+bs:
+  r: 0.03
+  sigma: 0.6
+  K: 40.0
+  T: 1.0
+  S_min: 0.0
+  S_max: 160.0
+
+sampling:
+  csv_path: "./src/data/btc_options.csv"
+  batch_size: 256
+  train_ratio: 0.8
+  n_collocation: 512
+  n_terminal: 0
+  n_boundary: 0
+
+loss:
+  w_data: 1.0
+  w_bs_anchor: 0.15
+  use_pde: true
+  w_pde: 1.0
+  pde_warmup_steps: 2000
+
+output:
+  ckpt_path: outputs/market/transformer/ckpt_last.pt
+  best_ckpt_path: outputs/market/transformer/ckpt_best.pt
+  metrics_path: outputs/market/transformer/train_metrics.json
+  eval_metrics_path: outputs/market/transformer/eval_metrics.json
+  loss_fig_path: outputs/market/transformer/training_total_loss.png
+  rmse_fig_path: outputs/market/transformer/test_rmse.png
+  fig_path_market_scatter: outputs/market/transformer/scatter.png
+  fig_path_market_smile: outputs/market/transformer/smile_slice.png
